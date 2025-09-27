@@ -1,0 +1,16 @@
+<h2>Categories </h2>
+
+<div class="category-list">
+  <button *ngFor="let cat of categories" (click)="selectCategory(cat.id)">
+    {{ cat.name }}
+  </button>
+</div>
+
+<div class="products-container" *ngIf="products.length > 0">
+  <div class="product-card" *ngFor="let product of products">
+    <img [src]="product.image" alt="{{ product.name }}">
+    <h3>{{ product.name }}</h3>
+   <p>Price: ${{ product.price }}</p>
+    <button (click)="addToCart(product)">Add to Cart</button>
+  </div>
+</div>

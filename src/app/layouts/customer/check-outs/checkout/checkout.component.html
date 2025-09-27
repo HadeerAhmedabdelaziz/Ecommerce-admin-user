@@ -1,0 +1,18 @@
+<h2>Checkout</h2>
+
+<div *ngIf="cartItems.length > 0; else emptyCheckout">
+  <div *ngFor="let item of cartItems" class="checkout-item">
+    <h3>{{ item.title }}</h3>
+    <p>Price: ${{ item.price }}</p>
+  </div>
+
+  <div class="checkout-total">
+    <h3>Total: ${{ total }}</h3>
+  </div>
+
+  <button (click)="placeOrder()">Place Order</button>
+</div>
+
+<ng-template #emptyCheckout>
+  <p>No items to checkout.</p>
+</ng-template>
